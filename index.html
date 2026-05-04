@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Clear Capital — Business Funding That Actually Works</title>
+<meta name="description" content="Fast, honest business funding for medical suppliers, contractors, truckers, and restaurant owners. Up to $5M in 24 hours.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f7f9fb;--bg3:#eef2f5;
+  --navy:#0a1729;--navy2:#152236;
+  --em:#00c49a;--em2:#00a882;--em-bg:#e8faf6;--em-border:#b3ead9;
+  --text:#111827;--sub:#374151;--muted:#6b7280;--light:#9ca3af;
+  --border:#e5e7eb;--border2:#d1d5db;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 40px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--em)}
+.logo-name{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);font-size:14px;text-decoration:none;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-phone{display:flex;align-items:center;gap:6px;color:var(--navy);font-size:13px;font-weight:600;text-decoration:none}
+.nav-phone:hover{color:var(--em2)}
+.nav-cta{padding:9px 20px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:inherit}
+.nav-cta:hover{background:var(--navy2)}
+
+.hero-wrap{padding-top:64px;background:linear-gradient(160deg,var(--bg2) 0%,var(--bg) 60%)}
+.hero{max-width:1100px;margin:0 auto;padding:72px 40px 64px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:100px;background:var(--em-bg);border:1px solid var(--em-border);color:var(--em2);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--em);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:clamp(34px,3.8vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:var(--navy);margin-bottom:16px}
+.hero h1 span{color:var(--em2)}
+.hero-sub{font-size:16px;color:var(--sub);line-height:1.8;margin-bottom:28px;max-width:460px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn-primary{padding:12px 26px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;font-family:inherit;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--navy2)}
+.btn-outline{padding:12px 26px;border-radius:8px;background:#fff;border:1px solid var(--border2);color:var(--text);font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.trust{display:flex;gap:18px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);font-weight:500}
+.trust-item svg{color:var(--em2);flex-shrink:0}
+
+.offer-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:0 4px 24px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04)}
+.oc-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.oc-badge{padding:4px 11px;border-radius:100px;background:var(--em-bg);border:1px solid var(--em-border);font-size:10px;font-weight:700;color:var(--em2);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.oc-biz{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.oc-type{font-size:12px;color:var(--muted)}
+.oc-div{height:1px;background:var(--border);margin:14px 0}
+.oc-lbl{font-size:10px;letter-spacing:.1em;color:var(--light);text-align:center;text-transform:uppercase;margin-bottom:6px}
+.oc-amt{font-size:44px;font-weight:800;color:var(--navy);text-align:center;letter-spacing:-.04em;line-height:1;margin-bottom:12px;transition:all .15s}
+.oc-slider{-webkit-appearance:none;width:100%;height:5px;border-radius:5px;outline:none;cursor:pointer;margin-bottom:6px}
+.oc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--em);box-shadow:0 2px 10px rgba(0,196,154,.3);cursor:pointer;transition:transform .15s}
+.oc-slider::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.oc-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--em);cursor:pointer}
+.oc-range{display:flex;justify-content:space-between;font-size:11px;color:var(--light);margin-bottom:12px}
+.oc-terms{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.oc-term{padding:5px 11px;border-radius:7px;border:1px solid var(--border);background:var(--bg2);font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s;font-family:inherit}
+.oc-term.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.oc-freqs{display:flex;gap:5px;margin-bottom:12px}
+.oc-freq{padding:5px 11px;border-radius:100px;border:1px solid var(--border);background:#fff;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s;font-family:inherit}
+.oc-freq.active{background:var(--em-bg);border-color:var(--em-border);color:var(--em2)}
+.oc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.oc-m{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:11px 8px;text-align:center;transition:all .2s}
+.oc-m.hi{background:var(--em-bg);border-color:var(--em-border)}
+.oc-mv{font-size:14px;font-weight:700;color:var(--navy);transition:all .15s}
+.oc-m.hi .oc-mv{color:var(--em2)}
+.oc-ml{font-size:9px;color:var(--muted);letter-spacing:.07em;margin-top:2px;text-transform:uppercase}
+.oc-btn{width:100%;padding:11px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all .2s}
+.oc-btn:hover{background:var(--navy2)}
+.oc-note{margin-top:10px;padding:9px 13px;background:var(--em-bg);border-radius:7px;font-size:12px;color:var(--em2);line-height:1.5;display:flex;gap:7px;align-items:center}
+.oc-demo-label{font-size:10px;color:var(--light);text-align:center;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+
+.stats-bar{background:var(--navy);padding:26px 40px}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:8px}
+.stat-val{font-size:26px;font-weight:800;color:var(--em);letter-spacing:-.03em;line-height:1}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;overflow:hidden;background:var(--bg2)}
+.marquee{display:flex;white-space:nowrap;animation:scroll 35s linear infinite}
+.m-item{display:inline-flex;align-items:center;gap:9px;padding:0 26px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.m-dot{width:4px;height:4px;border-radius:50%;background:var(--em);flex-shrink:0}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.section{padding:72px 40px;max-width:1100px;margin:0 auto}
+.section.bg-section{max-width:100%;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section.bg-section .inner{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--em2);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.sec-h{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.1;margin-bottom:12px}
+.sec-p{font-size:15px;color:var(--sub);line-height:1.75;max-width:520px}
+.sec-p.c{margin:0 auto}
+
+.ind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.ind-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;transition:all .22s}
+.ind-card:hover{border-color:var(--em-border);box-shadow:0 4px 18px rgba(0,196,154,.07);transform:translateY(-2px)}
+.ind-icon{font-size:30px;margin-bottom:14px;display:block}
+.ind-name{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.ind-desc{font-size:13px;color:var(--sub);line-height:1.75;margin-bottom:14px}
+.ind-range{display:inline-flex;padding:4px 12px;border-radius:100px;background:var(--em-bg);border:1px solid var(--em-border);font-size:11px;font-weight:600;color:var(--em2);margin-bottom:10px}
+.ind-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{padding:3px 9px;border-radius:100px;background:var(--bg3);border:1px solid var(--border);font-size:11px;color:var(--muted);font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;position:relative}
+.steps::before{content:'';position:absolute;top:23px;left:12%;right:12%;height:1px;background:var(--border)}
+.step{text-align:center;position:relative;z-index:1}
+.step-circle{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--em-border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:15px;font-weight:800;color:var(--em2)}
+.step-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.65}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:22px;transition:all .2s}
+.why-card:hover{border-color:var(--em-border);box-shadow:0 2px 10px rgba(0,196,154,.06)}
+.why-icon{width:40px;height:40px;border-radius:9px;background:var(--em-bg);border:1px solid var(--em-border);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:13px}
+.why-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.why-desc{font-size:13px;color:var(--sub);line-height:1.7}
+
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:22px}
+.testi-text{font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:16px;font-style:italic}
+.tav{width:34px;height:34px;border-radius:50%;background:var(--em-bg);border:1px solid var(--em-border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--em2)}
+.t-name{font-size:13px;font-weight:600;color:var(--navy)}
+.t-biz{font-size:11px;color:var(--muted)}
+
+.faq-wrap{max-width:660px;margin:44px auto 0}
+.faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.faq-item.open{border-color:var(--em-border)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:#fff;border:none;color:var(--navy);font-size:14px;font-weight:600;cursor:pointer;text-align:left;font-family:inherit;gap:14px}
+.faq-item.open .faq-q{background:var(--em-bg);color:var(--em2)}
+.faq-icon{width:20px;height:20px;border-radius:5px;background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:var(--muted);transition:transform .25s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--em-bg);color:var(--em2)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .25s}
+.faq-item.open .faq-a{max-height:180px;padding-bottom:16px}
+.faq-a p{font-size:13px;color:var(--sub);line-height:1.75;padding:0 18px}
+
+.cta-box{background:var(--navy);border-radius:18px;padding:56px 44px;text-align:center;position:relative;overflow:hidden;max-width:760px;margin:0 auto}
+.cta-box::before{content:'';position:absolute;top:-80px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(0,196,154,.1),transparent 70%);pointer-events:none}
+.cta-h{font-size:clamp(24px,3vw,36px);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:10px;position:relative;z-index:1}
+.cta-p{font-size:15px;color:rgba(255,255,255,.55);margin-bottom:28px;line-height:1.75;position:relative;z-index:1}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:14px}
+.btn-em{padding:12px 26px;border-radius:8px;background:var(--em);color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;font-family:inherit;border:none;cursor:pointer}
+.btn-em:hover{background:var(--em2)}
+.btn-ghost{padding:12px 26px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.75);font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.15)}
+.btn-ghost:hover{background:rgba(255,255,255,.11);color:#fff}
+.cta-ph{font-size:13px;color:rgba(255,255,255,.35);position:relative;z-index:1}
+.cta-ph a{color:var(--em);text-decoration:none;font-weight:600}
+
+footer{border-top:1px solid var(--border);padding:26px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-logo{display:flex;align-items:center;gap:9px}
+.fmark{width:26px;height:26px;border-radius:7px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:var(--em)}
+.fname{font-size:13px;font-weight:700;color:var(--navy)}
+.fcopy{font-size:12px;color:var(--light)}
+.flinks{display:flex;gap:18px}
+.flinks a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:500}
+.flinks a:hover{color:var(--navy)}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border);border-radius:18px;padding:30px;width:100%;max-width:460px;animation:up .3s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.mcl{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:7px;background:var(--bg3);border:none;color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.mcl:hover{background:var(--border2)}
+.mh{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:4px;letter-spacing:-.02em}
+.ms{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.fl{font-size:10px;color:var(--sub);letter-spacing:.05em;font-weight:700;margin-bottom:5px;display:block;margin-top:12px;text-transform:uppercase}
+.fi{width:100%;background:#fff;border:1px solid var(--border2);border-radius:8px;padding:10px 13px;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:border-color .2s;margin-bottom:2px}
+.fi:focus{border-color:var(--em)}
+.fi::placeholder{color:var(--light)}
+select.fi option{background:#fff}
+.fsub{width:100%;padding:12px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:inherit;margin-top:12px;transition:all .2s}
+.fsub:hover{background:var(--navy2)}
+.fsub:disabled{opacity:.5;cursor:not-allowed}
+.form-ok{text-align:center;padding:16px 0}
+.form-ok .ck{font-size:42px;display:block;margin-bottom:12px}
+.form-ok h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.form-ok p{font-size:13px;color:var(--muted);line-height:1.7}
+
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+@media(max-width:860px){
+  nav{padding:0 16px}
+  .nav-links,.nav-phone{display:none}
+  .hero{grid-template-columns:1fr;padding:56px 20px 44px;gap:36px}
+  .ind-grid,.why-grid,.testi-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .steps::before{display:none}
+  .section{padding:52px 20px}
+  .section.bg-section{padding:52px 20px}
+  .cta-box{padding:32px 22px}
+  footer{flex-direction:column;text-align:center;padding:22px 20px}
+  .flinks{justify-content:center}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stats-bar{padding:22px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><div class="logo-mark">C</div><div class="logo-name">Clear Capital</div></a>
+  <div class="nav-links">
+    <a href="#industries">Industries</a>
+    <a href="#how">How It Works</a>
+    <a href="#why">Why Us</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:7543548922" class="nav-phone">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      (754) 354-8922
+    </a>
+    <button class="nav-cta" onclick="openApply()">Get Funded</button>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><div class="pulse"></div>Up to $5M in 24 Hours</div>
+      <h1>Funding that works<br>as hard as <span>you do</span></h1>
+      <p class="hero-sub">We're not a bank. We're two people who actually care about your business — and we're changing how MCA funding gets done. No games, no runaround.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openApply()">Apply in 2 Minutes <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <a href="tel:7543548922" class="btn-outline"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call Us</a>
+      </div>
+      <div class="trust">
+        <div class="trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>No hard credit pull</div>
+        <div class="trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Decision in hours</div>
+        <div class="trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Funds in 24–48hrs</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;color:var(--light);text-align:center;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">↓ Live Demo — Try It</div>
+      <div class="offer-card">
+        <div class="oc-hdr">
+          <div><div class="oc-biz">Metro Trucking LLC</div><div class="oc-type" id="demo-type">Business Loan · 6 Months</div></div>
+          <div class="oc-badge"><div class="pulse"></div>Pre-Approved</div>
+        </div>
+        <div class="oc-div"></div>
+        <div class="oc-lbl" style="margin-bottom:6px">Select Term</div>
+        <div class="oc-terms">
+          <button class="oc-term active" onclick="demoTerm(0,this)">6 mo</button>
+          <button class="oc-term" onclick="demoTerm(1,this)">12 mo</button>
+          <button class="oc-term" onclick="demoTerm(2,this)">18 mo</button>
+          <button class="oc-term" onclick="demoTerm(3,this)">24 mo</button>
+        </div>
+        <div class="oc-lbl">Funding Amount</div>
+        <div class="oc-amt" id="demo-amt">$75,000</div>
+        <input type="range" class="oc-slider" id="demo-slider" min="5000" max="150000" step="1000" value="75000" oninput="demoCalc()">
+        <div class="oc-range"><span>$5,000</span><span id="demo-max">$150,000 max</span></div>
+        <div class="oc-freqs">
+          <button class="oc-freq active" onclick="demoFreq('Weekly',this)">Weekly</button>
+          <button class="oc-freq" onclick="demoFreq('Daily',this)">Daily</button>
+          <button class="oc-freq" onclick="demoFreq('Monthly',this)">Monthly</button>
+        </div>
+        <div class="oc-metrics">
+          <div class="oc-m hi"><div class="oc-mv" id="demo-pmt">$1,083</div><div class="oc-ml" id="demo-freq-lbl">Weekly Pmt</div></div>
+          <div class="oc-m"><div class="oc-mv" id="demo-total">$93,750</div><div class="oc-ml">Total Payback</div></div>
+          <div class="oc-m"><div class="oc-mv" id="demo-factor">1.25x</div><div class="oc-ml">Factor Rate</div></div>
+        </div>
+        <button class="oc-btn" onclick="openApply()">Get This Offer →</button>
+        <div class="oc-note">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Every client gets their own portal — interactive like this
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal"><div class="stat-val">$5M</div><div class="stat-lbl">Funded in 24 hours</div></div>
+    <div class="stat reveal" style="transition-delay:.07s"><div class="stat-val">$10M</div><div class="stat-lbl">Funded in 2 business days</div></div>
+    <div class="stat reveal" style="transition-delay:.14s"><div class="stat-val">24hr</div><div class="stat-lbl">Average decision time</div></div>
+    <div class="stat reveal" style="transition-delay:.21s"><div class="stat-val">5,000+</div><div class="stat-lbl">Businesses funded</div></div>
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="m-item"><span class="m-dot"></span>Medical Suppliers</span><span class="m-item"><span class="m-dot"></span>Construction</span><span class="m-item"><span class="m-dot"></span>Trucking</span><span class="m-item"><span class="m-dot"></span>Restaurants</span><span class="m-item"><span class="m-dot"></span>Same-Day Decisions</span><span class="m-item"><span class="m-dot"></span>Zero Hidden Fees</span><span class="m-item"><span class="m-dot"></span>Dedicated Specialist</span><span class="m-item"><span class="m-dot"></span>Early Payoff Discounts</span><span class="m-item"><span class="m-dot"></span>Medical Suppliers</span><span class="m-item"><span class="m-dot"></span>Construction</span><span class="m-item"><span class="m-dot"></span>Trucking</span><span class="m-item"><span class="m-dot"></span>Restaurants</span><span class="m-item"><span class="m-dot"></span>Same-Day Decisions</span><span class="m-item"><span class="m-dot"></span>Zero Hidden Fees</span><span class="m-item"><span class="m-dot"></span>Dedicated Specialist</span><span class="m-item"><span class="m-dot"></span>Early Payoff Discounts</span>
+  </div>
+</div>
+
+<div id="industries">
+<div class="section">
+  <div class="reveal"><div class="eyebrow">Industries We Serve</div><div class="sec-h">Built for businesses banks ignore</div><div class="sec-p">We know your industry, your cash flow cycles, and what you actually need. We don't just fund businesses — we understand them.</div></div>
+  <div class="ind-grid">
+    <div class="ind-card reveal" style="transition-delay:.05s"><span class="ind-icon">🏥</span><div class="ind-name">Medical Supplies</div><div class="ind-desc">Keep inventory stocked and cover payroll during slow insurance reimbursement periods. We understand the medical supply business.</div><div class="ind-range">Up to $5,000,000</div><div class="ind-tags"><span class="tag">Equipment</span><span class="tag">Inventory</span><span class="tag">Expansion</span><span class="tag">Payroll Bridge</span></div></div>
+    <div class="ind-card reveal" style="transition-delay:.1s"><span class="ind-icon">🏗️</span><div class="ind-name">Construction</div><div class="ind-desc">Bridge the gap between project start and first payment. Cover materials, labor, and equipment without waiting 60–90 days.</div><div class="ind-range">Up to $5,000,000</div><div class="ind-tags"><span class="tag">Materials</span><span class="tag">Equipment</span><span class="tag">Labor</span><span class="tag">Project Bridge</span></div></div>
+    <div class="ind-card reveal" style="transition-delay:.15s"><span class="ind-icon">🚛</span><div class="ind-name">Trucking</div><div class="ind-desc">Fuel, repairs, fleet expansion, new routes — get the capital to keep rolling. Payments designed around freight cycles.</div><div class="ind-range">Up to $5,000,000</div><div class="ind-tags"><span class="tag">Fleet Expansion</span><span class="tag">Repairs</span><span class="tag">Fuel</span><span class="tag">New Routes</span></div></div>
+    <div class="ind-card reveal" style="transition-delay:.2s"><span class="ind-icon">🍽️</span><div class="ind-name">Restaurants</div><div class="ind-desc">New equipment, renovations, a second location, or covering a slow season. We've funded hundreds of restaurants.</div><div class="ind-range">Up to $5,000,000</div><div class="ind-tags"><span class="tag">Equipment</span><span class="tag">Renovation</span><span class="tag">Expansion</span><span class="tag">Working Capital</span></div></div>
+  </div>
+</div>
+</div>
+
+<div id="how" class="section bg-section">
+<div class="inner" style="padding:72px 40px">
+  <div class="reveal" style="text-align:center"><div class="eyebrow">How It Works</div><div class="sec-h">From application to funded in 24 hours</div><div class="sec-p c">Four steps. No bureaucracy. No runaround.</div></div>
+  <div class="steps">
+    <div class="step reveal" style="transition-delay:.05s"><div class="step-circle">1</div><div class="step-title">Apply in 2 minutes</div><div class="step-desc">Basic business info. No hard credit pull.</div></div>
+    <div class="step reveal" style="transition-delay:.1s"><div class="step-circle">2</div><div class="step-title">Get your offer</div><div class="step-desc">Your specialist sends a custom offer within hours.</div></div>
+    <div class="step reveal" style="transition-delay:.15s"><div class="step-circle">3</div><div class="step-title">Choose your terms</div><div class="step-desc">Pick amount, term, frequency. See exact totals upfront.</div></div>
+    <div class="step reveal" style="transition-delay:.2s"><div class="step-circle">4</div><div class="step-title">Get funded</div><div class="step-desc">Upload docs, confirm, funds in your account in 24–48hrs.</div></div>
+  </div>
+</div>
+</div>
+
+<div id="why">
+<div class="section">
+  <div class="reveal" style="text-align:center"><div class="eyebrow">Why Clear Capital</div><div class="sec-h">We do things differently</div><div class="sec-p c">Two founders who got tired of watching good businesses get treated like numbers. We built something better.</div></div>
+  <div class="why-grid">
+    <div class="why-card reveal" style="transition-delay:.05s"><div class="why-icon">⚡</div><div class="why-title">Same-day decisions</div><div class="why-desc">Apply in the morning, have a decision by afternoon. We don't make you wait while your opportunity passes.</div></div>
+    <div class="why-card reveal" style="transition-delay:.1s"><div class="why-icon">🤝</div><div class="why-title">A real person, not a portal</div><div class="why-desc">Every client gets a dedicated specialist who knows their business. Call, text, email — we respond.</div></div>
+    <div class="why-card reveal" style="transition-delay:.15s"><div class="why-icon">🔍</div><div class="why-title">Zero hidden fees</div><div class="why-desc">Factor rate, total payback, payment amount — all shown upfront before you sign. No fine print.</div></div>
+    <div class="why-card reveal" style="transition-delay:.2s"><div class="why-icon">📊</div><div class="why-title">You choose your terms</div><div class="why-desc">Pick amount, term, and payment frequency. Daily, weekly, bi-weekly, or monthly — your call.</div></div>
+    <div class="why-card reveal" style="transition-delay:.25s"><div class="why-icon">💰</div><div class="why-title">Early payoff discounts</div><div class="why-desc">Pay early and save real money. We reward clients who pay ahead of schedule.</div></div>
+    <div class="why-card reveal" style="transition-delay:.3s"><div class="why-icon">🔄</div><div class="why-title">Built for the long term</div><div class="why-desc">At the halfway point we can refinance and put more cash in your pocket. We're your long-term partner.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="section bg-section">
+<div class="inner" style="padding:72px 40px">
+  <div class="reveal" style="text-align:center"><div class="eyebrow">Client Stories</div><div class="sec-h">Real businesses, real results</div></div>
+  <div class="testi-grid">
+    <div class="testi-card reveal" style="transition-delay:.05s"><div style="color:#d97706;font-size:13px;margin-bottom:10px">★★★★★</div><div class="testi-text">"I needed $150K for materials on a big contract. Clear Capital had me funded in under 48 hours. No surprises — I've renewed twice since."</div><div style="display:flex;align-items:center;gap:10px"><div class="tav">R</div><div><div class="t-name">Roberto M.</div><div class="t-biz">Construction · Miami, FL</div></div></div></div>
+    <div class="testi-card reveal" style="transition-delay:.1s"><div style="color:#d97706;font-size:13px;margin-bottom:10px">★★★★★</div><div class="testi-text">"My rep walked me through every number before I signed. Other funders couldn't even tell me my total payback amount upfront."</div><div style="display:flex;align-items:center;gap:10px"><div class="tav">T</div><div><div class="t-name">Tanya L.</div><div class="t-biz">Restaurant · Atlanta, GA</div></div></div></div>
+    <div class="testi-card reveal" style="transition-delay:.15s"><div style="color:#d97706;font-size:13px;margin-bottom:10px">★★★★★</div><div class="testi-text">"Trucking is feast or famine. Clear Capital gets that. Flexible payments, fast approvals, and they actually pick up when I call."</div><div style="display:flex;align-items:center;gap:10px"><div class="tav">D</div><div><div class="t-name">Darnell W.</div><div class="t-biz">Trucking · Houston, TX</div></div></div></div>
+  </div>
+</div>
+</div>
+
+<div id="faq">
+<div class="section" style="text-align:center">
+  <div class="reveal"><div class="eyebrow">FAQ</div><div class="sec-h">Common questions</div></div>
+  <div class="faq-wrap">
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">What do I need to qualify?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most businesses qualify with 3–6 months operating history and basic financials. We evaluate business performance, not just credit score. Medical, construction, trucking, and restaurant businesses are among our strongest qualifiers.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">How fast can I actually get funded?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most clients receive a decision within hours. Once you confirm your offer and upload documents, funds are typically in your account within 24–48 hours. Larger amounts ($1M+) may take an extra business day.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">What are your rates?<span class="faq-icon">+</span></button><div class="faq-a"><p>We use a factor rate model — typically 1.15x to 1.49x depending on your term and business profile. Your offer always shows the exact total payback before you commit. No hidden fees, ever.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Can I pay off early?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes — and we discount it. Every deal includes early payoff tiers at 30, 60, and 90 days. Pay early and save real money on the remaining balance.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Will this affect my credit score?<span class="faq-icon">+</span></button><div class="faq-a"><p>No hard credit pull on the initial application. We review your business financials first. A hard inquiry only happens if you choose to proceed and it's required for your specific product.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">What if I've been declined elsewhere?<span class="faq-icon">+</span></button><div class="faq-a"><p>A decline somewhere else doesn't disqualify you with us. We evaluate every business on its own merits. Call us at (754) 354-8922 — let's talk about your situation directly.</p></div></div>
+  </div>
+</div>
+</div>
+
+<div id="apply">
+<div class="section">
+  <div class="cta-box reveal">
+    <div class="cta-h">Ready to get funded?</div>
+    <div class="cta-p">Join thousands of business owners who chose a better way. No games, no runaround — just capital that works as hard as you do.</div>
+    <div class="cta-btns">
+      <button class="btn-em" onclick="openApply()">Apply Now — It's Free <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <button class="btn-ghost" onclick="openExisting()">Already Applied?</button>
+    </div>
+    <div class="cta-ph">Or call us directly — <a href="tel:7543548922">(754) 354-8922</a></div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-logo"><div class="fmark">C</div><div class="fname">Clear Capital</div></div>
+  <div class="fcopy">© 2025 Clear Capital Fund. All rights reserved.</div>
+  <div class="flinks"><a href="tel:7543548922">(754) 354-8922</a><a href="mailto:info@clearcapfund.com">info@clearcapfund.com</a></div>
+</footer>
+
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <button class="mcl" onclick="closeApply()">×</button>
+    <div id="applyWrap">
+      <div class="mh">Get Pre-Approved</div>
+      <div class="ms">No hard credit pull. A specialist will reach out within hours.</div>
+      <form id="applyForm">
+        <label class="fl">Business Name</label><input class="fi" id="a_biz" type="text" placeholder="Sunrise Grill LLC" required>
+        <label class="fl">Your Name</label><input class="fi" id="a_name" type="text" placeholder="Jane Smith" required>
+        <label class="fl">Phone Number</label><input class="fi" id="a_phone" type="tel" placeholder="(555) 000-0000" required>
+        <label class="fl">Email</label><input class="fi" id="a_email" type="email" placeholder="jane@yourbusiness.com" required>
+        <label class="fl">Industry</label>
+        <select class="fi" id="a_industry" required><option value="" disabled selected>Select your industry</option><option>Medical Supplies</option><option>Construction</option><option>Trucking</option><option>Restaurant</option><option>Other</option></select>
+        <label class="fl">Funding Amount Needed</label>
+        <select class="fi" id="a_amount" required><option value="" disabled selected>Select a range</option><option>$10,000 – $50,000</option><option>$50,000 – $150,000</option><option>$150,000 – $500,000</option><option>$500,000 – $1,000,000</option><option>$1,000,000 – $5,000,000</option><option>$5,000,000+</option></select>
+        <button type="submit" class="fsub" id="applyBtn">Submit Application →</button>
+      </form>
+    </div>
+    <div id="applyOk" class="form-ok" style="display:none">
+      <span class="ck">✅</span><h3>Application received!</h3>
+      <p>A specialist will call or text you within a few hours with your personalized offer.</p>
+      <p style="margin-top:10px;font-size:12px">Questions? <a href="tel:7543548922" style="color:var(--em2);font-weight:600">(754) 354-8922</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="existingModal">
+  <div class="modal">
+    <button class="mcl" onclick="closeExisting()">×</button>
+    <div id="existingWrap">
+      <div class="mh">Submit Additional Info</div>
+      <div class="ms">Already applied? Send us anything your specialist requested.</div>
+      <form id="existingForm">
+        <label class="fl">Your Name</label><input class="fi" id="e_name" type="text" placeholder="Jane Smith" required>
+        <label class="fl">Business Name</label><input class="fi" id="e_biz" type="text" placeholder="Sunrise Grill LLC" required>
+        <label class="fl">Phone Number</label><input class="fi" id="e_phone" type="tel" placeholder="(555) 000-0000" required>
+        <label class="fl">What are you sending?</label>
+        <select class="fi" id="e_type" required><option value="" disabled selected>Select type</option><option>Bank Statements</option><option>Tax Returns</option><option>Driver's License</option><option>Voided Check</option><option>P&L Statement</option><option>Payoff Letter</option><option>Other</option></select>
+        <label class="fl">Notes for your specialist</label>
+        <textarea class="fi" id="e_notes" rows="3" placeholder="Any context…" style="resize:none;line-height:1.6"></textarea>
+        <button type="submit" class="fsub" id="existingBtn">Send to My Specialist →</button>
+      </form>
+    </div>
+    <div id="existingOk" class="form-ok" style="display:none">
+      <span class="ck">✅</span><h3>Received!</h3>
+      <p>Your specialist will follow up shortly.</p>
+      <p style="margin-top:10px;font-size:12px">Need help now? <a href="tel:7543548922" style="color:var(--em2);font-weight:600">(754) 354-8922</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const RESEND_KEY='re_W2SutRN8_HWEpuMe2r5CNdKVvP1wiLCLK';
+const NOTIFY='info@clearcapfund.com';
+
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item'),open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+function openApply(){document.getElementById('applyModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeApply(){document.getElementById('applyModal').classList.remove('open');document.body.style.overflow='';}
+function openExisting(){document.getElementById('existingModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeExisting(){document.getElementById('existingModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('applyModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeApply();});
+document.getElementById('existingModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeExisting();});
+
+async function sendEmail(subject,html){
+  try{await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+RESEND_KEY},body:JSON.stringify({from:'Clear Capital <onboarding@resend.dev>',to:[NOTIFY],subject,html})});}
+  catch(e){console.log(e);}
+}
+document.getElementById('applyForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('applyBtn');btn.disabled=true;btn.textContent='Sending…';
+  await sendEmail('New Application — '+a_biz.value,'<div style="font-family:sans-serif;padding:24px"><h2 style="color:#00c49a">New Application</h2><p><b>Business:</b> '+a_biz.value+'</p><p><b>Name:</b> '+a_name.value+'</p><p><b>Phone:</b> '+a_phone.value+'</p><p><b>Email:</b> '+a_email.value+'</p><p><b>Industry:</b> '+a_industry.value+'</p><p><b>Amount:</b> '+a_amount.value+'</p></div>');
+  document.getElementById('applyWrap').style.display='none';
+  document.getElementById('applyOk').style.display='block';
+  btn.disabled=false;btn.textContent='Submit Application →';
+});
+document.getElementById('existingForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('existingBtn');btn.disabled=true;btn.textContent='Sending…';
+  await sendEmail('Additional Docs — '+e_biz.value,'<div style="font-family:sans-serif;padding:24px"><h2 style="color:#00c49a">Additional Documents</h2><p><b>Business:</b> '+e_biz.value+'</p><p><b>Name:</b> '+e_name.value+'</p><p><b>Phone:</b> '+e_phone.value+'</p><p><b>Type:</b> '+e_type.value+'</p><p><b>Notes:</b> '+(e_notes.value||'None')+'</p></div>');
+  document.getElementById('existingWrap').style.display='none';
+  document.getElementById('existingOk').style.display='block';
+  btn.disabled=false;
+});
+// ── INTERACTIVE DEMO ──
+const DEMO_TERMS=[
+  {months:6, maxAmt:150000, factor:1.25},
+  {months:12, maxAmt:250000, factor:1.30},
+  {months:18, maxAmt:400000, factor:1.35},
+  {months:24, maxAmt:500000, factor:1.40},
+];
+let demoTermIdx=0, demoFreqVal='Weekly';
+
+function demoTerm(idx,btn){
+  demoTermIdx=idx;
+  document.querySelectorAll('.oc-term').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const t=DEMO_TERMS[idx];
+  const sl=document.getElementById('demo-slider');
+  sl.max=t.maxAmt;
+  if(parseInt(sl.value)>t.maxAmt) sl.value=Math.round(t.maxAmt*0.75);
+  document.getElementById('demo-max').textContent='$'+t.maxAmt.toLocaleString()+' max';
+  document.getElementById('demo-type').textContent='Business Loan · '+t.months+' Months';
+  demoCalc();
+}
+
+function demoFreq(f,btn){
+  demoFreqVal=f;
+  document.querySelectorAll('.oc-freq').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  demoCalc();
+}
+
+function demoPeriods(months,freq){
+  if(freq==='Daily') return Math.round(months*22);
+  if(freq==='Weekly') return Math.round(months*4.33);
+  if(freq==='Bi-Weekly') return Math.round(months*2.165);
+  return months;
+}
+
+function demoFmt(v){
+  if(v>=1000000) return '$'+(v/1000000).toFixed(2)+'M';
+  if(v>=1000) return '$'+Math.round(v).toLocaleString();
+  return '$'+Math.round(v);
+}
+
+function updateSliderFill(){
+  const sl=document.getElementById('demo-slider');
+  const min=parseInt(sl.min), max=parseInt(sl.max), val=parseInt(sl.value);
+  const pct=((val-min)/(max-min))*100;
+  sl.style.background=`linear-gradient(to right,var(--em) ${pct}%,var(--border2) ${pct}%)`;
+}
+
+function demoCalc(){
+  const t=DEMO_TERMS[demoTermIdx];
+  const sl=document.getElementById('demo-slider');
+  const amt=parseInt(sl.value);
+  const total=amt*t.factor;
+  const p=demoPeriods(t.months,demoFreqVal);
+  const pmt=total/p;
+  document.getElementById('demo-amt').textContent=demoFmt(amt);
+  document.getElementById('demo-pmt').textContent=demoFmt(pmt);
+  document.getElementById('demo-freq-lbl').textContent=demoFreqVal+' Pmt';
+  document.getElementById('demo-total').textContent=demoFmt(total);
+  document.getElementById('demo-factor').textContent=t.factor.toFixed(2)+'x';
+  updateSliderFill();
+}
+
+// Init demo
+demoCalc();
+
+
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+</script>
+</body>
+</html>
